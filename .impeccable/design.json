@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T01:58:54.364040Z",
+  "title": "Design System: FREE Payment Gateways",
+  "extensions": {
+    "colorMeta": {
+      "midnight-navy": {
+        "role": "neutral",
+        "displayName": "Midnight Navy",
+        "canonical": "#0b1220",
+        "tonalRamp": [
+          "#1c2331",
+          "#273759",
+          "#2e4b85",
+          "#3b60ab",
+          "#547ac4",
+          "#7a97d1",
+          "#b8c5e0",
+          "#eff1f6"
+        ]
+      },
+      "soft-navy": {
+        "role": "neutral",
+        "displayName": "Soft Navy",
+        "canonical": "#111a2e",
+        "tonalRamp": [
+          "#1d2330",
+          "#283757",
+          "#304a82",
+          "#3e5fa8",
+          "#5778c1",
+          "#7d96cf",
+          "#b9c5df",
+          "#eff1f5"
+        ]
+      },
+      "card-navy": {
+        "role": "neutral",
+        "displayName": "Card Navy",
+        "canonical": "#16223c",
+        "tonalRamp": [
+          "#1d2330",
+          "#283757",
+          "#304a83",
+          "#3e5fa8",
+          "#5779c1",
+          "#7c97cf",
+          "#b9c5df",
+          "#eff1f5"
+        ]
+      },
+      "border-navy": {
+        "role": "neutral",
+        "displayName": "Border Navy",
+        "canonical": "#243356",
+        "tonalRamp": [
+          "#1e232f",
+          "#2b3755",
+          "#354b7e",
+          "#4460a2",
+          "#5d79bb",
+          "#8197ca",
+          "#bbc5dd",
+          "#eff1f5"
+        ]
+      },
+      "ice-text": {
+        "role": "neutral",
+        "displayName": "Ice Text",
+        "canonical": "#e8edf7",
+        "tonalRamp": [
+          "#1c2330",
+          "#273858",
+          "#2e4b84",
+          "#3b60aa",
+          "#557ac4",
+          "#7b97d1",
+          "#b8c5e0",
+          "#eff1f6"
+        ]
+      },
+      "muted-bluegrey": {
+        "role": "neutral",
+        "displayName": "Muted Bluegrey",
+        "canonical": "#9aa7c4",
+        "tonalRamp": [
+          "#21242c",
+          "#323b4d",
+          "#425071",
+          "#556791",
+          "#6e81aa",
+          "#8e9dbd",
+          "#c1c8d7",
+          "#f0f2f4"
+        ]
+      },
+      "struck-amber": {
+        "role": "primary",
+        "displayName": "Struck Amber",
+        "canonical": "#fbbf24",
+        "tonalRamp": [
+          "#3b2f12",
+          "#71550f",
+          "#af7f03",
+          "#e1a404",
+          "#fbbd1e",
+          "#fccc50",
+          "#f3dda5",
+          "#f9f5eb"
+        ]
+      },
+      "amber-deep": {
+        "role": "primary",
+        "displayName": "Amber Deep",
+        "canonical": "#d4a016",
+        "tonalRamp": [
+          "#372e15",
+          "#695216",
+          "#a27a11",
+          "#d09d16",
+          "#e9b62f",
+          "#eec75d",
+          "#eddbab",
+          "#f8f5ed"
+        ]
+      },
+      "ledger-green": {
+        "role": "semantic",
+        "displayName": "Ledger Green",
+        "canonical": "#34d399",
+        "tonalRamp": [
+          "#19342a",
+          "#1f6149",
+          "#209369",
+          "#29bd87",
+          "#42d6a0",
+          "#6cdfb5",
+          "#b2e6d3",
+          "#eef7f3"
+        ]
+      },
+      "danger-red": {
+        "role": "semantic",
+        "displayName": "Danger Red",
+        "canonical": "#f87171",
+        "tonalRamp": [
+          "#391313",
+          "#6e1212",
+          "#aa0808",
+          "#db0b0b",
+          "#f42424",
+          "#f75555",
+          "#f1a7a7",
+          "#f9ecec"
+        ]
+      },
+      "ink-on-amber": {
+        "role": "text",
+        "displayName": "Ink on Amber",
+        "canonical": "#241a02",
+        "tonalRamp": [
+          "#392e13",
+          "#6d5312",
+          "#a97a09",
+          "#d99d0c",
+          "#f3b726",
+          "#f6c756",
+          "#f1dba7",
+          "#f9f5ec"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Landing hero only (server surfaces)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Server-admin page titles (26px). SPA card titles use the dashboard scale."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Dashboard SPA body copy (DM Sans). Server-rendered surfaces use the Segoe UI stack recorded in DESIGN.md."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels and table headers (12px uppercase muted)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-lift",
+        "value": "0 12px 40px rgba(0,0,0,.35)",
+        "purpose": "Server-rendered cards (src/views.js)."
+      },
+      {
+        "name": "preview-lift",
+        "value": "0 24px 60px rgba(0,0,0,.45)",
+        "purpose": "Landing dashboard illustration frame."
+      },
+      {
+        "name": "flat",
+        "value": "none",
+        "purpose": "React dashboard cards/tables — borders carry structure (shadow-sm)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Default UI transitions; keep motion <= ~300ms with purpose."
+      },
+      {
+        "name": "heartbeat",
+        "value": "1s scale pulse (72 steps)",
+        "purpose": "Incumbent footer heart in server-rendered pages only; do not copy to new surfaces."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "390px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "container-2xl",
+        "value": "1400px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (landing/server)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one amber action per view.",
+      "html": "<button class=\"ds-btn-primary\">Pay now</button>",
+      "css": ".ds-btn-primary { background: #fbbf24; color: #241a02; border: none; border-radius: 12px; padding: 14px 26px; font-weight: 700; cursor: pointer; transition: background .15s; } .ds-btn-primary:hover { background: #d4a016; } .ds-btn-primary:focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; } .ds-btn-primary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Secondary action beside the amber primary.",
+      "html": "<button class=\"ds-btn-ghost\">Cancel</button>",
+      "css": ".ds-btn-ghost { background: transparent; color: #e8edf7; border: 1px solid #243356; border-radius: 12px; padding: 14px 26px; font-weight: 700; cursor: pointer; transition: border-color .15s; } .ds-btn-ghost:hover { border-color: #fbbf24; } .ds-btn-ghost:focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Flat navy slab grouping one job; never nested.",
+      "html": "<div class=\"ds-card\"><h3>Manual approvals waiting</h3><p>2 invoices need TrxID review.</p></div>",
+      "css": ".ds-card { background: #16223c; color: #e8edf7; border: 1px solid #243356; border-radius: 16px; padding: 20px; } .ds-card h3 { margin: 0 0 6px; font-size: 16px; } .ds-card p { margin: 0; color: #9aa7c4; font-size: 14px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Soft-navy well with amber focus edge; label above in muted uppercase.",
+      "html": "<label class=\"ds-label\">Amount (BDT)<input class=\"ds-input\" type=\"text\" placeholder=\"150.50\"></label>",
+      "css": ".ds-label { display: block; font-size: 12px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; color: #9aa7c4; } .ds-input { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; background: #111a2e; color: #e8edf7; border: 1px solid #243356; border-radius: 10px; padding: 10px 12px; font-size: 14px; } .ds-input:focus { outline: 2px solid #fbbf24; outline-offset: 0; border-color: transparent; } .ds-input:disabled { opacity: .5; }"
+    },
+    {
+      "name": "Status Pill — Paid",
+      "kind": "chip",
+      "refersTo": "status-paid",
+      "description": "Labelled status; never colour alone.",
+      "html": "<span class=\"ds-pill-paid\">PAID</span>",
+      "css": ".ds-pill-paid { display: inline-block; background: #064e3b; color: #6ee7b7; border-radius: 99px; padding: 2px 9px; font-size: 11px; font-weight: 700; }"
+    },
+    {
+      "name": "Status Pill — Pending",
+      "kind": "chip",
+      "refersTo": "status-pending",
+      "description": "Pending/manual-review state, always with its text label.",
+      "html": "<span class=\"ds-pill-pending\">PENDING</span>",
+      "css": ".ds-pill-pending { display: inline-block; background: #422006; color: #fcd34d; border-radius: 99px; padding: 2px 9px; font-size: 11px; font-weight: 700; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Midnight Ledger",
+    "overview": "The incumbent system (inferred naming, recorded 2026-11-17 during Impeccable `init`/`document`; see the note under Do's and Don'ts) is a dark, ledger-like money surface: deep navy grounds, crisp ice text, and one struck-amber action colour — like a gold seal stamped on a midnight ledger book. Every surface (server-rendered admin/checkout in `src/views.js`, the static landing in `public/index.html`, and the React dashboard in `src/dashboard/`) shares this palette family; the React dashboard expresses the same roles as HSL custom properties in `src/dashboard/src/index.css` (`--background`, `--card`, `--primary`, …) which resolve to the same navy/amber/green family as the hex tokens above.\n\nAmber is spent only on the primary action and on money that matters (the checkout amount, the brand bolt). Everything else stays navy, ice, and blue-grey so the one amber gesture reads instantly — especially on a customer's phone at a checkout counter.",
+    "keyCharacteristics": [
+      "Deep navy (`#0b1220`) ground with a soft radial lift toward the top centre.",
+      "Struck amber (`#fbbf24`) is the single primary-action colour; dark ink text on it.",
+      "Status is always a labelled pill (paid/pending/failed/cancelled), never colour alone.",
+      "Dense, scannable Operate surfaces (dashboard, checkout) over decorative ones.",
+      "Bangla-capable type stack (`Noto Sans Bengali` fallback) on server pages."
+    ],
+    "rules": [
+      {
+        "name": "The One Amber Rule",
+        "body": "Amber appears on the primary action, the money figure, and the brand mark — nowhere decorative. If everything is amber, nothing is.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tinted Muted Rule",
+        "body": "Secondary text on navy is always bluegrey (`#9aa7c4`), tinted from the ground hue — never neutral grey, which goes muddy on navy and fails contrast.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do spend struck amber (#fbbf24) only on the primary action, the amount, and the brand bolt.",
+      "Do tint secondary text from the navy hue (#9aa7c4); check body contrast ≥4.5:1 on every navy ground.",
+      "Do label every status in words (pill text), never colour alone.",
+      "Do keep Bangla (Noto Sans Bengali fallback) anywhere Bangla copy renders.",
+      "Do give every interactive element hover, visible focus, active, disabled, and error states; primary targets ≥40px.",
+      "Do verify the rendered result at phone (~390px) and desktop widths before shipping, and run `impeccable detect` on changed UI files."
+    ],
+    "donts": [
+      "Don't introduce purple→blue gradients, gradient text, or a second accent colour. (Incumbent exception, recorded: the `views.js`/landing brand wordmark uses an amber gradient clip — keep it contained to the wordmark; do not copy it elsewhere.)",
+      "Don't nest cards in cards, or use identical icon+heading+text card grids as page structure.",
+      "Don't use eyebrow/kicker labels above headings, section numbers, or glassmorphism as decoration.",
+      "Don't use grey text on coloured grounds, one-sided border bars, hard offset shadows, or emoji/unicode glyphs as icons (draw SVG in one stroke weight).",
+      "Don't ship sticky chrome with backdrop blur on Android targets, or apply safe-area padding in two places.",
+      "Don't invent testimonials, prices, or merchant counts — evidence limits live in `PRODUCT.md`."
+    ]
+  }
+}
