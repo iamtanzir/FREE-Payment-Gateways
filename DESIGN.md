@@ -6,13 +6,34 @@ colors:
   soft-navy: "#111a2e"
   card-navy: "#16223c"
   border-navy: "#243356"
+  radial-navy: "#1b2b4d"
+  code-navy: "#0d1425"
   ice-text: "#e8edf7"
+  ice-dim: "#cdd6ec"
+  heading-ice: "#c9d3f5"
   muted-bluegrey: "#9aa7c4"
   struck-amber: "#fbbf24"
   amber-deep: "#d4a016"
+  warning-orange: "#f58f0a"
   ledger-green: "#34d399"
+  paid-deep: "#064e3b"
+  paid-bright: "#6ee7b7"
+  pending-deep: "#422006"
+  pending-bright: "#fcd34d"
+  failed-deep: "#450a0a"
+  failed-bright: "#fca5a5"
+  cancelled-bright: "#d1d5db"
+  alert-ok-bright: "#a7f3d0"
+  alert-ok-deep: "#065f46"
+  alert-err-bright: "#fecaca"
+  alert-err-deep: "#7f1d1d"
+  alert-warn-bright: "#fde68a"
+  alert-warn-deep: "#78350f"
   danger-red: "#f87171"
+  heart-rose: "#fb7185"
   ink-on-amber: "#241a02"
+  ink-on-red: "#3f0a0a"
+  ink-on-green: "#052e21"
 typography:
   display:
     fontFamily: "\"Segoe UI\", system-ui, -apple-system, \"Noto Sans Bengali\", sans-serif"
@@ -36,6 +57,11 @@ typography:
     fontWeight: 600
     lineHeight: 1.4
     letterSpacing: "0.5px"
+  mono:
+    fontFamily: "ui-monospace, \"Cascadia Code\", Consolas, monospace"
+    fontSize: "13px"
+    fontWeight: 400
+    lineHeight: 1.5
 rounded:
   sm: "6px"
   md: "10px"
@@ -67,14 +93,14 @@ components:
     rounded: "{rounded.md}"
     padding: "10px 12px"
   status-paid:
-    backgroundColor: "#064e3b"
-    textColor: "#6ee7b7"
+    backgroundColor: "{colors.paid-deep}"
+    textColor: "{colors.paid-bright}"
   status-pending:
-    backgroundColor: "#422006"
-    textColor: "#fcd34d"
+    backgroundColor: "{colors.pending-deep}"
+    textColor: "{colors.pending-bright}"
   status-failed:
-    backgroundColor: "#450a0a"
-    textColor: "#fca5a5"
+    backgroundColor: "{colors.failed-deep}"
+    textColor: "{colors.failed-bright}"
 ---
 
 # Design System: FREE Payment Gateways
@@ -211,7 +237,7 @@ The centred 520px card with the oversized amount (40px/800), provider buttons st
 
 ### Don't:
 
-- **Don't** introduce purple→blue gradients, gradient text, or a second accent colour. (Incumbent exception, recorded: the `views.js`/landing brand wordmark uses an amber gradient clip — keep it contained to the wordmark; do not copy it elsewhere.)
+- **Don't** introduce purple→blue gradients, gradient text, or a second accent colour. (The server wordmark was de-gradiented to solid struck amber in the 2026-11 Impeccable polish pass; keep it solid.)
 - **Don't** nest cards in cards, or use identical icon+heading+text card grids as page structure.
 - **Don't** use eyebrow/kicker labels above headings, section numbers, or glassmorphism as decoration.
 - **Don't** use grey text on coloured grounds, one-sided border bars, hard offset shadows, or emoji/unicode glyphs as icons (draw SVG in one stroke weight).

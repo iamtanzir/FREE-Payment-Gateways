@@ -19,7 +19,7 @@ export default function LandingPage() {
 </div>
 
 <header className="wrap">
-  <div className="pill">⚡ Open Source · AGPL-3.0 License</div>
+  
   <h1>Accept payments in Bangladesh<br />with <span className="hi">zero monthly fees</span> — forever.</h1>
   <p className="sub">Self-hosted payment gateway: Bangla QR, bKash / Nagad / Rocket / Upay / Bank (manual verification) and a full demo mode. One Node.js app, your own server, your own money flow — free rails only, zero per-transaction fees.</p>
   <div className="cta-row">
@@ -93,19 +93,19 @@ export default function LandingPage() {
       </div>
 
       <div className="mock-panel">
-        <h4>⏳ Waiting for verification (manual / Bangla QR)</h4>
+        <h3>Waiting for verification (manual / Bangla QR)</h3>
         <div className="qrow">
           <div><strong>bKash · ৳620</strong><div className="meta">Grocery order #1042 · TrxID 8N7K2M9A1Q · from 01711000000</div></div>
-          <div><button className="qbtn approve">Approve</button> <button className="qbtn reject">Reject</button></div>
+          <div><button className="qbtn approve" disabled tabIndex={-1}>Approve</button> <button className="qbtn reject" disabled tabIndex={-1}>Reject</button></div>
         </div>
         <div className="qrow">
           <div><strong>Bangla QR · ৳1,850</strong><div className="meta">Premium T-shirt x2 · TrxID 9B2T81C4KD</div></div>
-          <div><button className="qbtn approve">Approve</button> <button className="qbtn reject">Reject</button></div>
+          <div><button className="qbtn approve" disabled tabIndex={-1}>Approve</button> <button className="qbtn reject" disabled tabIndex={-1}>Reject</button></div>
         </div>
       </div>
 
       <div className="mock-panel">
-        <h4>Recent invoices</h4>
+        <h3>Recent invoices</h3>
         <table className="mock-table">
           <thead><tr><th>ID</th><th>Amount</th><th>Provider</th><th>Status</th></tr></thead>
           <tbody>

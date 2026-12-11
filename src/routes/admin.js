@@ -86,8 +86,8 @@ async function isDefaultPw() {
   const hash = await getSetting('admin_password_hash');
   return !!(hash && scryptVerify('12345678', hash));
 }
-const DEFAULT_PW_BANNER = `<div class="alert alert-err" style="font-size:13px"><strong>⚠️ Default password (12345678) এখনো সক্রিয়</strong> — তোমার dashboard সবার জন্য খোলা। এখনই <a href="/admin/settings">Settings → Change admin password</a>-এ নিজের password বসাও (কমপক্ষে ৮ অক্ষর, permanent)।</div>`;
-const DEMO_BANNER = `<div class="alert alert-warn" style="font-size:13px"><strong>🧪 Demo provider ON আছে</strong> — যে কেউ "Pay now (simulated)" চেপে বিনামূল্যে invoice কে paid mark করাতে পারবে। Production-এ <a href="/admin/settings">Settings</a> থেকে Demo provider <strong>OFF</strong> করে দাও।</div>`;
+const DEFAULT_PW_BANNER = `<div class="alert alert-err" style="font-size:13px" lang="bn"><strong>⚠️ Default password (12345678) এখনো সক্রিয়</strong> — তোমার dashboard সবার জন্য খোলা। এখনই <a href="/admin/settings">Settings → Change admin password</a>-এ নিজের password বসাও (কমপক্ষে ৮ অক্ষর, permanent)।</div>`;
+const DEMO_BANNER = `<div class="alert alert-warn" style="font-size:13px" lang="bn"><strong>🧪 Demo provider ON আছে</strong> — যে কেউ "Pay now (simulated)" চেপে বিনামূল্যে invoice কে paid mark করাতে পারবে। Production-এ <a href="/admin/settings">Settings</a> থেকে Demo provider <strong>OFF</strong> করে দাও।</div>`;
 
 function rateLimited(ip) {
   const now = Date.now();
@@ -187,7 +187,7 @@ router.get('/admin', requireAdmin, async (req, res, next) => {
     const recent = await db.prepare('SELECT * FROM invoices ORDER BY created_at DESC LIMIT 15').all();
 
     res.send(layout({
-      title: 'Dashboard — FREE Payment Gateways',
+      title: 'Dashboard — FREE Payment Gateways', active: '/admin',
       body: `
         <h1>Dashboard</h1>
         ${pwDefault ? DEFAULT_PW_BANNER : ''}
@@ -199,7 +199,7 @@ router.get('/admin', requireAdmin, async (req, res, next) => {
           <div class="card"><div class="stat">${paidToday.c}<small>Paid today</small></div></div>
           <div class="card"><div class="stat">${formatMoney(paidToday.s, 'BDT')}<small>Volume today (all currencies shown as BDT)</small></div></div>
           <div class="card"><div class="stat">${pending.c}<small>Pending invoices</small></div></div>
-          <div class="card"><div class="stat" style="color:var(--warn)">${awaitingManual.c}<small>Manual approvals waiting</small></div></div>
+          <div class="card"><div class="stat" style="color:var(--warn)">${awaitingManual.c}<small>Manual approvals waiting</small></div>${awaitingManual.c ? '<a class="btn btn-sm" href="/admin/invoices" style="margin-top:8px">Review queue →</a>' : ''}</div>
         </div>
         <div class="card" style="margin-top:16px"><h2>Totals (all time)</h2>
           <p>${totalPaid.c} paid invoices · ${formatMoney(totalPaid.s, 'BDT')} total volume</p>
@@ -222,14 +222,14 @@ router.get('/admin/invoices', requireAdmin, async (req, res, next) => {
       : await db.prepare('SELECT * FROM invoices ORDER BY created_at DESC LIMIT 200').all();
     const manualQueue = await db.prepare("SELECT * FROM invoices WHERE status='pending' AND provider IN ('manual','banglaqr') AND trx_id != '' ORDER BY updated_at ASC").all();
     res.send(layout({
-      title: 'Invoices — FREE Payment Gateways',
+      title: 'Invoices — FREE Payment Gateways', active: '/admin/invoices',
       body: `
         <h1>Invoices</h1>
-        <p><a class="btn btn-secondary btn-sm" href="/admin/invoices">All</a>
-           <a class="btn btn-secondary btn-sm" href="/admin/invoices?status=pending">Pending</a>
-           <a class="btn btn-secondary btn-sm" href="/admin/invoices?status=paid">Paid</a>
-           <a class="btn btn-secondary btn-sm" href="/admin/invoices?status=failed">Failed</a>
-           <a class="btn btn-secondary btn-sm" href="/admin/invoices?status=cancelled">Cancelled</a></p>
+        <p><a class="btn btn-sm ${status === null ? '' : 'btn-secondary'}" href="/admin/invoices"${status === null ? ' aria-current="true"' : ''}>All</a>
+           <a class="btn btn-sm ${status === 'pending' ? '' : 'btn-secondary'}" href="/admin/invoices?status=pending"${status === 'pending' ? ' aria-current="true"' : ''}>Pending</a>
+           <a class="btn btn-sm ${status === 'paid' ? '' : 'btn-secondary'}" href="/admin/invoices?status=paid"${status === 'paid' ? ' aria-current="true"' : ''}>Paid</a>
+           <a class="btn btn-sm ${status === 'failed' ? '' : 'btn-secondary'}" href="/admin/invoices?status=failed"${status === 'failed' ? ' aria-current="true"' : ''}>Failed</a>
+           <a class="btn btn-sm ${status === 'cancelled' ? '' : 'btn-secondary'}" href="/admin/invoices?status=cancelled"${status === 'cancelled' ? ' aria-current="true"' : ''}>Cancelled</a></p>
 
         ${manualQueue.length ? `<div class="card" style="margin:14px 0;border-color:var(--warn)">
           <h2>🕐 Manual payments awaiting approval (${manualQueue.length})</h2>
@@ -238,11 +238,11 @@ router.get('/admin/invoices', requireAdmin, async (req, res, next) => {
             <td class="mono">${esc(inv.id)}</td>
             <td>${esc(formatMoney(inv.amount_minor, inv.currency))}</td>
             <td>${esc(inv.trx_sender)}</td>
-            <td class="mono">${esc(inv.trx_id)}</td>
-            <td>${esc(inv.updated_at)}</td>
+            <td class="mono">${esc(inv.trx_id)} <button type="button" class="btn btn-sm btn-secondary" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.dataset.v)" data-v="${esc(inv.trx_id)}" title="Copy TrxID">⧉</button></td>
+            <td>${esc(inv.description || '')}<br><span class="muted" style="font-size:12px">${esc(String(inv.updated_at || '').slice(0, 19).replace('T', ' '))}</span></td>
             <td style="white-space:nowrap">
-              <form method="post" action="/admin/invoices/${encodeURIComponent(inv.id)}/approve" style="display:inline"><button class="btn btn-sm">Approve ✓</button></form>
-              <form method="post" action="/admin/invoices/${encodeURIComponent(inv.id)}/reject" style="display:inline"><button class="btn btn-sm btn-danger">Reject ✗</button></form>
+              <form method="post" action="/admin/invoices/${encodeURIComponent(inv.id)}/approve" style="display:inline" onsubmit="return confirm('Approve this payment?\\n\\nWallet app-এ এই TrxID মিলিয়ে যাচাই করেছেন তো? Approve করলে invoice paid হয়ে webhook যাবে।')"><button class="btn btn-sm">Approve ✓</button></form>
+              <form method="post" action="/admin/invoices/${encodeURIComponent(inv.id)}/reject" style="display:inline" onsubmit="return confirm('Reject this payment? TrxID wallet-এ না মিললে তবেই reject করুন।')"><button class="btn btn-sm btn-danger">Reject ✗</button></form>
             </td>
           </tr>`).join('')}
           </tbody></table>
@@ -350,10 +350,13 @@ const TEXT_FIELDS = SETTING_GROUPS.flatMap((g) => g.fields);
 
 function settingFieldHtml([key, label, kind], settings) {
   const val = esc(settings[key] || '');
+  const isPhone = /_number$/.test(key);
   const control = kind === 'textarea'
     ? `<textarea id="${key}" name="${key}" rows="3">${val}</textarea>`
-    : `<input id="${key}" name="${key}" value="${val}">`;
-  return `<label for="${key}">${esc(label)}</label>${control}`;
+    : isPhone
+      ? `<input id="${key}" name="${key}" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" value="${val}">`
+      : `<input id="${key}" name="${key}" value="${val}">`;
+  return `<label for="${key}">${esc(label)}</label>${control}${isPhone && val ? `<p class="muted" style="font-size:12px;margin-top:4px">উদাহরণ: 017… — সংখ্যা ঠিক আছে কিনা যাচাই করুন; ভুল নম্বর customer-এর টাকা আটকে দেবে।</p>` : ''}`;
 }
 
 router.get('/admin/settings', requireAdmin, async (req, res, next) => {
@@ -362,7 +365,7 @@ router.get('/admin/settings', requireAdmin, async (req, res, next) => {
     const check = (v) => (v === '1' ? 'checked' : '');
     const pwDefault = await isDefaultPw();
     res.send(layout({
-      title: 'Settings — FREE Payment Gateways',
+      title: 'Settings — FREE Payment Gateways', active: '/admin/settings',
       body: `<h1>Settings</h1>
     ${pwDefault ? DEFAULT_PW_BANNER : ''}
     ${req.query.saved ? '<div class="alert alert-ok">Settings saved.</div>' : ''}
@@ -462,7 +465,7 @@ router.get('/admin/sms', requireAdmin, async (req, res, next) => {
     const createdToken = req.query.created ? String(req.query.created) : null;
     const maxBdt = (Number(s.sms_auto_max_minor || 0) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 });
     res.send(layout({
-      title: 'SMS Bridge — FREE Payment Gateways',
+      title: 'SMS Bridge — FREE Payment Gateways', active: '/admin/sms',
       body: `<h1>📲 SMS auto-verify bridge</h1>
       <p class="muted">আপনার MFS SIM-যে ফোনে বসে আছে সেখান থেকে SMS forward হলে gateway নিজেই পেমেন্ট detect করে invoice paid মার্ক করে দেয়। সম্পূর্ণ self-hosted, কোনো fee নেই। বিস্তারিত: <code>docs/AUTO-VERIFY.md</code>।</p>
       ${req.query.saved ? '<div class="alert alert-ok">Saved.</div>' : ''}
@@ -612,7 +615,7 @@ router.get('/admin/webhooks', requireAdmin, async (req, res, next) => {
     const c = Object.fromEntries(counts.map((r) => [r.status, r.c]));
     const rows = await db.prepare("SELECT * FROM webhook_deliveries ORDER BY created_at DESC LIMIT 100").all();
     res.send(layout({
-      title: 'Webhooks — FREE Payment Gateways',
+      title: 'Webhooks — FREE Payment Gateways', active: '/admin/webhooks',
       body: `<h1>Webhook deliveries</h1>
       <p class="muted">প্রতিটি <code>payment.paid</code> webhook এখানে track হয়; ব্যর্থ হলে automatic retry (১মি / ৫মি / ৩০মি / ২ঘণ্টা, সর্বোচ্চ ৫ বার)। Production-এ তোমার endpoint down থাকলেও webhook হারাবে না।</p>
       <div class="grid grid-4">
@@ -722,7 +725,7 @@ router.get('/admin/keys', requireAdmin, async (req, res, next) => {
       : null;
     const shownSecret = secretRow ? secretRow.webhook_secret : (createdRow ? createdRow.webhook_secret : null);
     res.send(layout({
-      title: 'API Keys — FREE Payment Gateways',
+      title: 'API Keys — FREE Payment Gateways', active: '/admin/keys',
       body: `<h1>Merchant API keys</h1>
         ${created ? `<div class="alert alert-ok">
           <strong>New key created — copy it now, it will never be shown again:</strong>
@@ -844,7 +847,7 @@ router.get('/admin/links', requireAdmin, async (req, res, next) => {
     const created = createdId ? links.find((l) => l.id === createdId) : null;
     const base = ((await getSetting('base_url')) || envBaseUrl() || 'http://localhost:3000').replace(/\/+$/, '');
     res.send(layout({
-      title: 'Pay Links — FREE Payment Gateways',
+      title: 'Pay Links — FREE Payment Gateways', active: '/admin/links',
       body: `<h1>Payment links</h1>
       <p class="muted">Fixed/reusable pay URL — SMS, WhatsApp, POS screen, invoice ইমেইলে যেকোনো জায়গায় share করুন। Customer ক্লিক করলে hosted checkout ওপেন হয়; কোনো API বা code লাগে না।</p>
       ${req.query.err ? '<div class="alert alert-err">Invalid input — amount (positive number) আর currency (3-letter ISO) ঠিক আছে কিনা দেখুন।</div>' : ''}
@@ -966,8 +969,8 @@ function invoiceTable(rows, compact) {
       <td>${statusPill(inv.status)}</td>
       <td>${esc((inv.created_at || '').slice(0, 19).replace('T', ' '))}</td>
       ${compact ? '' : `<td style="white-space:nowrap">
-        ${inv.status === 'pending' ? `<form method="post" action="/admin/invoices/${encodeURIComponent(inv.id)}/mark-paid" style="display:inline"><button class="btn btn-sm" title="Mark as paid">Paid ✓</button></form>
-        <form method="post" action="/admin/invoices/${encodeURIComponent(inv.id)}/mark-failed" style="display:inline"><button class="btn btn-sm btn-warn" title="Mark as failed">Fail ✗</button></form>` : ''}
+        ${inv.status === 'pending' ? `<form method="post" action="/admin/invoices/${encodeURIComponent(inv.id)}/mark-paid" style="display:inline" onsubmit="return confirm('Mark as paid? Payment received confirm করুন — webhook fire হবে।')"><button class="btn btn-sm" title="Mark as paid">Paid ✓</button></form>
+        <form method="post" action="/admin/invoices/${encodeURIComponent(inv.id)}/mark-failed" style="display:inline" onsubmit="return confirm('Mark as failed?')"><button class="btn btn-sm btn-warn" title="Mark as failed">Fail ✗</button></form>` : ''}
       </td>`}
     </tr>`).join('')}
   </tbody></table>`;

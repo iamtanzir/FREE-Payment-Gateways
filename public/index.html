@@ -39,6 +39,10 @@
   .brand svg { width: 34px; height: 34px; }
   .brand span { font-weight: 800; font-size: 1.15rem; letter-spacing: .2px; }
   .brand small { display: block; font-weight: 500; color: var(--muted); font-size: .72rem; letter-spacing: .4px; text-transform: uppercase; }
+  .navlinks { display: inline-flex; gap: 18px; font-size: .9rem; font-weight: 600; }
+  .navlinks a { color: var(--muted); text-decoration: none; }
+  .navlinks a:hover { color: var(--text); }
+  @media (max-width: 720px) { .navlinks { display: none; } }
   .gh-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--border); color: var(--text); text-decoration: none; padding: 9px 16px; border-radius: 10px; font-weight: 600; font-size: .9rem; transition: border-color .15s; }
   .gh-btn:hover { border-color: var(--accent); }
 
@@ -54,9 +58,12 @@
   .btn-primary:hover { background: var(--accent-dark); }
   .btn-ghost { border: 1px solid var(--border); color: var(--text); background: transparent; }
   .btn-ghost:hover { border-color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   /* Notice */
-  .notice { margin: 34px auto 0; max-width: 860px; text-align: left; background: var(--bg-soft); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; font-size: .92rem; color: #cdd6ec; }
+  .hero-note { color: var(--muted); font-size: .85rem; margin-top: 14px; }
+  .notice { margin: 34px auto 0; max-width: 860px; text-align: left; background: var(--bg-soft); border: 1px solid rgba(251,191,36,.35); border-radius: 12px; padding: 16px 20px; font-size: .92rem; color: #cdd6ec; }
+  .notice a { color: var(--accent); }
   .notice strong { color: var(--accent); }
   .notice code { background: #0d1425; border: 1px solid var(--border); border-radius: 6px; padding: 1px 7px; font-size: .85em; }
 
@@ -70,7 +77,7 @@
   .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
   .card h3 { font-size: 1.02rem; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
   .card p { color: var(--muted); font-size: .9rem; }
-  .tag { font-size: .68rem; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; border-radius: 6px; padding: 2px 8px; vertical-align: 2px; }
+  .tag { font-size: .72rem; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; border-radius: 6px; padding: 2px 8px; vertical-align: 2px; }
   .tag-free { background: rgba(52,211,153,.15); color: var(--green); border: 1px solid rgba(52,211,153,.4); }
   .tag-fee { background: rgba(251,191,36,.12); color: var(--accent); border: 1px solid rgba(251,191,36,.35); }
 
@@ -109,19 +116,19 @@
   .stats4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0 10px; }
   .statcard { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
   .statcard .n { font-size: 1.35rem; font-weight: 800; letter-spacing: -.3px; }
-  .statcard small { display: block; color: var(--muted); font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; margin-top: 2px; }
+  .statcard small { display: block; color: var(--muted); font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; margin-top: 2px; }
   .warn-n { color: var(--accent); }
   .mock-panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-top: 10px; }
-  .mock-panel h4 { font-size: .78rem; color: #c9d3f5; letter-spacing: .5px; text-transform: uppercase; margin-bottom: 8px; }
+  .mock-panel h3 { font-size: .78rem; color: #c9d3f5; letter-spacing: .5px; text-transform: uppercase; margin-bottom: 8px; }
   .qrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 9px 11px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-soft); margin-top: 8px; }
   .qrow .meta { font-size: .78rem; color: var(--muted); font-family: ui-monospace, Consolas, monospace; }
   .qbtn { font-size: .72rem; font-weight: 800; border: 0; border-radius: 8px; padding: 6px 13px; cursor: default; font-family: inherit; }
   .approve { background: #34d399; color: #052e21; } .reject { background: #f87171; color: #3f0a0a; }
   .mock-table { width: 100%; border-collapse: collapse; font-size: .78rem; min-width: 0; }
   .mock-table th, .mock-table td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border); }
-  .mock-table thead th { background: transparent; color: var(--muted); font-size: .62rem; text-transform: uppercase; letter-spacing: .5px; }
+  .mock-table thead th { background: transparent; color: var(--muted); font-size: .7rem; text-transform: uppercase; letter-spacing: .5px; }
   .mock-table tr:last-child td { border-bottom: none; }
-  .mpill { font-size: .64rem; padding: 2px 9px; border-radius: 99px; font-weight: 800; display: inline-block; }
+  .mpill { font-size: .7rem; padding: 2px 9px; border-radius: 99px; font-weight: 800; display: inline-block; }
   .mpill-paid { background: #064e3b; color: #6ee7b7; } .mpill-pending { background: #422006; color: #fcd34d; } .mpill-failed { background: #450a0a; color: #fca5a5; }
   .caption { color: var(--muted); font-size: .8rem; margin-top: 10px; text-align: center; }
   @media (max-width: 720px) {
@@ -136,7 +143,7 @@
     .sub { font-size: 1rem; }
     .stats4 { grid-template-columns: repeat(2, 1fr); }
     .mnav { font-size: .72rem; gap: 10px; }
-    .mnav, .stats4, .mock-panel { min-width: 500px; }
+    .mnav, .stats4, .mock-panel { min-width: 0; }
   }
   @media (max-width: 560px) {
     .wrap { padding: 0 16px; }
@@ -151,20 +158,20 @@
     .steps li::before { left: 12px; top: 14px; width: 28px; height: 28px; }
     .browser { border-radius: 12px; }
     .mock { padding: 10px; }
-    .mnav, .stats4, .mock-panel { min-width: 460px; }
-    .mock-table { font-size: .72rem; }
+    .mnav, .stats4, .mock-panel { min-width: 0; }
+    .mock-table { font-size: .8rem; }
     /* 5 columns never fit a phone: drop the audience/cost columns and let the
        remaining three reflow, so the important "what / where" stays readable. */
     #mfs table { min-width: 0; font-size: .8rem; }
     #mfs th, #mfs td { padding: 8px 7px; }
-    #mfs th:nth-child(2), #mfs td:nth-child(2), #mfs th:nth-child(5), #mfs td:nth-child(5) { display: none; }
+    #mfs th:nth-child(2), #mfs td:nth-child(2) { display: none; }
     #deploy table { min-width: 0; font-size: .8rem; }
     #deploy th, #deploy td { padding: 8px 7px; }
     footer { padding: 24px 0 28px; }
   }
   @media (max-width: 380px) {
     .brand span { font-size: .95rem; }
-    .mnav, .stats4, .mock-panel { min-width: 420px; }
+    .mnav, .stats4, .mock-panel { min-width: 0; }
   }
 </style>
 </head>
@@ -176,6 +183,7 @@
       <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#fbbf24" d="M55 2 18 56h24L40 98 82 40H56z"/></svg>
       <span>FREE Payment Gateways<small>Self-hosted · Zero monthly fee</small></span>
     </a>
+    <span class="navlinks"><a href="#rails">Rails</a><a href="#dashboard">Dashboard</a><a href="#quickstart">Quick start</a><a href="#deploy">Deploy</a></span>
     <a class="gh-btn" href="https://github.com/iamtanzir/FREE-Payment-Gateways" rel="noopener" aria-label="GitHub repository">
       <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
       <span>GitHub</span>
@@ -183,23 +191,19 @@
   </nav>
 </div>
 
+<main>
 <header class="wrap">
-  <div class="pill">⚡ Open Source · AGPL-3.0 License</div>
   <h1>Accept payments in Bangladesh<br>with <span class="hi">zero monthly fees</span> — forever.</h1>
-  <p class="sub">Self-hosted payment gateway: Bangla QR, bKash / Nagad / Rocket / Upay / Bank (manual verification) and a full demo mode. One Node.js app, your own server, your own money flow — free rails only, zero per-transaction fees.</p>
+  <p class="sub">Self-hosted payment gateway: Bangla QR, bKash / Nagad / Rocket / Upay / Bank (manual verification) and a full demo mode. One Node.js app, your own server, your own money flow — free rails only, zero per-transaction fees. Customer sends money to your number, enters the TrxID, you approve — that's the whole flow.</p>
   <div class="cta-row">
-    <a class="btn btn-primary" href="https://github.com/iamtanzir/FREE-Payment-Gateways#quick-start-localhost">Quick start →</a>
+    <a class="btn btn-primary" href="#quickstart">Quick start →</a>
     <a class="btn btn-ghost" href="https://github.com/iamtanzir/FREE-Payment-Gateways#rest-api-v1">Read the API docs</a>
   </div>
+  <p class="hero-note">Open source · AGPL-3.0 · Runs on your own server</p>
 
   <div class="notice">
-    <strong>Heads up:</strong> this Cloudflare page is a static landing site only. The payment gateway itself is a stateful
-    Node.js ≥ 22.5 server (Express + embedded SQLite or Postgres) and <strong>cannot run on Cloudflare Workers/Pages</strong>.
-    <strong>So <code>this-url.workers.dev/admin</code> will show a 404 — the merchant dashboard and login page will NOT appear here.</strong>
-    To run the gateway, deploy it on Render, Docker, a VPS, or any Node host — see
-    <a href="https://github.com/iamtanzir/FREE-Payment-Gateways/blob/main/docs/DEPLOYMENT.md">docs/DEPLOYMENT.md</a>
-    (বাংলা guide included) and <a href="https://github.com/iamtanzir/FREE-Payment-Gateways/blob/main/docs/MIGRATE-FREE-HOST.md">docs/MIGRATE-FREE-HOST.md</a> for $0 always-on alternatives.
-    Once it's deployed on a Node host (optionally behind Cloudflare Tunnel), your merchant dashboard lives at <code>https://pay.yourdomain.com/admin</code>.
+    <strong>Heads up:</strong> this page is a static landing site — the gateway (Node.js server) cannot run on Cloudflare Workers.
+    <code>this-url.workers.dev/admin</code> will 404. Deploy the gateway on a Node host; full walkthrough in <a href="#deploy">Where can I deploy it?</a> below.
   </div>
 </header>
 
@@ -208,28 +212,28 @@
   <p class="lead">No gateway can move money with truly zero cost — the networks charge something. What you get here: zero monthly/setup fees, and rails that are genuinely free to run.</p>
   <div class="grid">
     <div class="card">
-      <h3>📱 Bangla QR <span class="tag tag-free">Free</span></h3>
+      <h3>Bangla QR <span class="tag tag-free">Free</span></h3>
       <p>Customer scans <em>your own bank-issued</em> Bangla QR with any bank/MFS app → pays → enters TrxID → you approve. No SSLCommerz enrollment, no API fees.</p>
     </div>
     <div class="card">
-      <h3>💸 bKash / Nagad / Rocket / Upay / Bank <span class="tag tag-free">Free</span></h3>
+      <h3>bKash / Nagad / Rocket / Upay / Bank <span class="tag tag-free">Free</span></h3>
       <p>Manual verification: customer sends money to your own wallet/account, you approve in the admin dashboard, a signed webhook fires.</p>
     </div>
     <div class="card">
-      <h3>📲 SMS auto-verify <span class="tag tag-free">Free · beta</span></h3>
+      <h3>SMS auto-verify <span class="tag tag-free">Free · beta</span></h3>
       <p>তোমার MFS SIM-যে ফোনে আছে — SMS এলেই gateway নিজেই match করে invoice auto-paid করে দেয়। Forwarder app (MacroDroid/Tasker) + ১০ মিনিট। Self-hosted, zero fee, zero manual TrxID checks.</p>
       <p style="margin-top:8px"><a href="https://github.com/iamtanzir/FREE-Payment-Gateways/blob/main/docs/AUTO-VERIFY.md">Setup guide →</a></p>
     </div>
     <div class="card">
-      <h3>🧪 Demo mode <span class="tag tag-free">Free</span></h3>
+      <h3>Demo mode <span class="tag tag-free">Free</span></h3>
       <p>Full test flow for development — simulated payment, webhooks, approval — no money moves.</p>
     </div>
     <div class="card">
-      <h3>🧩 Website / ISP / POS / সবাই</h3>
+      <h3>Website / ISP / POS / সবাই</h3>
       <p>Website-এ checkout, ISP-র মাসিক বিল (SMS + link), POS counter-এ payment — সবই। <strong>Payment Links</strong> (<code>/admin → Pay Links</code>) — fixed/reusable pay URL, কোনো code লাগে না। Recipes: <a href="https://github.com/iamtanzir/FREE-Payment-Gateways/blob/main/docs/USE-CASES.md">USE-CASES.md</a></p>
     </div>
     <div class="card">
-      <h3>🌐 WordPress / WooCommerce <span class="tag tag-free">Free</span></h3>
+      <h3>WordPress / WooCommerce <span class="tag tag-free">Free</span></h3>
       <p>Bundled AGPL-3.0 plugin: two WooCommerce gateways plus an <code>[fpg_pay]</code> shortcode for any page or post.</p>
     </div>
   </div>
@@ -237,7 +241,7 @@
 
 <section class="wrap" id="dashboard">
   <h2>Merchant যা দেখবে — Admin Dashboard</h2>
-  <p class="lead">Merchant তাঁর নিজের deploy করা instance-এ <code>/admin</code> e login করবে। সেখানে থাকবে: আজকের sales, pending invoices, আর যেগুলো manual/Bangla QR টাকা এসেছে কিন্তু TrxID দিয়ে customer জমা দিয়েছে — সেগুলোর approve/reject queue। নিচেরটা illustrated preview; সব ৳ amount sample data।</p>
+  <p class="lead" lang="bn">Merchant তাঁর নিজের deploy করা instance-এ <code>/admin</code> e login করবে। সেখানে থাকবে: আজকের sales, pending invoices, আর যেগুলো manual/Bangla QR টাকা এসেছে কিন্তু TrxID দিয়ে customer জমা দিয়েছে — সেগুলোর approve/reject queue। নিচেরটা illustrated preview; সব ৳ amount sample data।</p>
 
   <div class="browser" role="img" aria-label="Illustration of the FREE Payment Gateways merchant admin dashboard, showing paid today stats, a manual-approval queue and recent invoices">
     <div class="chrome">
@@ -258,19 +262,19 @@
       </div>
 
       <div class="mock-panel">
-        <h4>⏳ Waiting for verification (manual / Bangla QR)</h4>
+        <h3>Waiting for verification (manual / Bangla QR)</h3>
         <div class="qrow">
           <div><strong>bKash · ৳620</strong><div class="meta">Grocery order #1042 · TrxID 8N7K2M9A1Q · from 01711000000</div></div>
-          <div><button class="qbtn approve">Approve</button> <button class="qbtn reject">Reject</button></div>
+          <div><button class="qbtn approve" disabled tabindex="-1">Approve</button> <button class="qbtn reject" disabled tabindex="-1">Reject</button></div>
         </div>
         <div class="qrow">
           <div><strong>Bangla QR · ৳1,850</strong><div class="meta">Premium T-shirt x2 · TrxID 9B2T81C4KD</div></div>
-          <div><button class="qbtn approve">Approve</button> <button class="qbtn reject">Reject</button></div>
+          <div><button class="qbtn approve" disabled tabindex="-1">Approve</button> <button class="qbtn reject" disabled tabindex="-1">Reject</button></div>
         </div>
       </div>
 
       <div class="mock-panel">
-        <h4>Recent invoices</h4>
+        <h3>Recent invoices</h3>
         <table class="mock-table">
           <thead><tr><th>ID</th><th>Amount</th><th>Provider</th><th>Status</th></tr></thead>
           <tbody>
@@ -288,7 +292,7 @@
 
 <section class="wrap" id="mfs">
   <h2>কোন MFS set করবেন — কীভাবে (বাংলাদেশ)</h2>
-  <p class="lead">সবচেয়ে সহজে শুরু: <strong>Manual bKash + Nagad + Bangla QR</strong> — পুরোপুরি free। সব settings <code>/admin → Settings</code> থেকে হবে, কোড touch লাগে না। এই project-এ ইচ্ছাকৃতভাবে কোনো per-transaction-fee provider (bKash Tokenized, Stripe) নেই — MFS-এ কোনো charge লাগে না।</p>
+  <p class="lead" lang="bn">সবচেয়ে সহজে শুরু: <strong>Manual bKash + Nagad + Bangla QR</strong> — পুরোপুরি free। সব settings <code>/admin → Settings</code> থেকে হবে, কোড touch লাগে না। এই project-এ ইচ্ছাকৃতভাবে কোনো per-transaction-fee provider (bKash Tokenized, Stripe) নেই — MFS-এ কোনো charge লাগে না।</p>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Rail</th><th>কাকে লাগবে</th><th>কী লাগবে</th><th>কোথায় set করবেন</th><th>খরচ</th></tr></thead>
@@ -333,7 +337,7 @@
     <table>
       <thead><tr><th>Option</th><th>Cost</th><th>Notes</th></tr></thead>
       <tbody>
-        <tr><td>Render (Blueprint, <code>render.yaml</code>)</td><td>$0 free tier</td><td>One-click blueprint; free plan sleeps after ~15 min idle</td></tr>
+        <tr style="background:rgba(251,191,36,.07)"><td><strong>Recommended to start:</strong> Render (Blueprint, <code>render.yaml</code>)</td><td>$0 free tier</td><td>One-click blueprint; free plan sleeps after ~15 min idle</td></tr>
         <tr><td>Google Cloud Run / Vercel</td><td>$0 free tier</td><td>Serverless — needs free Postgres via <code>DATABASE_URL</code>; <code>*.run.app</code>/<code>*.vercel.app</code> URL with HTTPS</td></tr>
         <tr><td>Koyeb</td><td>Paid (free tier ended)</td><td>Scale-to-zero ECO compute, billed per second — no longer $0</td></tr>
         <tr><td>Docker / docker-compose</td><td>Your host</td><td><code>Dockerfile</code> included; works on any VPS, PC or Raspberry Pi / Orange Pi</td></tr>
@@ -347,6 +351,7 @@
   </div>
 </section>
 
+</main>
 <footer>
   <div class="wrap">
     <div class="credit">⚡ FREE Payment Gateways · <a href="https://github.com/iamtanzir/FREE-Payment-Gateways/blob/main/LICENSE">AGPL-3.0 License</a> · <a href="https://github.com/iamtanzir/FREE-Payment-Gateways">Source</a> · <a href="https://github.com/iamtanzir/FREE-Payment-Gateways/blob/main/docs/DEPLOYMENT.md">Deployment guide</a> · Built with <span class="heart">❤️</span> using <a href="https://iamtanzir.github.io/" target="_blank" rel="noopener">Tanzir Ahmed</a></div>

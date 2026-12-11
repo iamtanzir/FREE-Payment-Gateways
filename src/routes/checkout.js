@@ -35,17 +35,20 @@ function cancelRedirect(req, res, invoice) {
 function closedRedirect(req, res, invoice) {
   if (invoice.status === 'paid') return successRedirect(req, res, invoice);
   if (invoice.status === 'cancelled') return cancelRedirect(req, res, invoice);
-  return errorPage(res, `This invoice is ${invoice.status}. No payment was taken.`, 409);
+  return errorPage(res, `This invoice is ${invoice.status}. No payment was taken.`, 409, `/pay/${encodeURIComponent(invoice.id)}`);
 }
 
-function errorPage(res, message, status = 400) {
+function errorPage(res, message, status = 400, retryHref = null) {
+  const back = retryHref
+    ? `<a class="btn" href="${esc(retryHref)}">← Try again</a>`
+    : `<a class="btn btn-secondary" href="/">Go to homepage</a>`;
   res.status(status).send(layout({
     title: 'Payment error',
     nav: false,
     body: `<div class="checkout"><div class="card">
       <h1>⚠️ Something went wrong</h1>
       <div class="alert alert-err">${esc(message)}</div>
-      <a class="btn btn-secondary" href="javascript:history.back()">← Go back</a>
+      ${back}
     </div></div>`,
   }));
 }
@@ -74,15 +77,26 @@ router.get('/pay/:id', async (req, res, next) => {
     }
 
     const providers = enabledProviders(settings);
+    // Real rails first; Demo is a test tool — collapsed and last (F22).
+    const railOrder = { manual: 0, banglaqr: 1, demo: 2 };
+    const orderedProviders = [...providers].sort((a, b) => (railOrder[a.id] ?? 9) - (railOrder[b.id] ?? 9));
     const ctx = { baseUrl: await baseUrl(req) };
-    const panels = providers.filter(p => p.panel).map(p => `
-        <div><div class="muted" style="margin:4px 0 2px;font-weight:700">${esc(p.name)}</div>${p.panel(inv, settings, ctx)}</div>`).join('');
-    const redirectForms = providers.filter(p => p.begin).map(p => `
+    const panels = orderedProviders.filter(p => p.panel).map(p => {
+      const inner = `<div><div class="muted" style="margin:4px 0 2px;font-weight:700">${esc(p.name)}</div>${p.panel(inv, settings, ctx)}</div>`;
+      if (p.id === 'demo') {
+        return `<details style="margin-top:8px;text-align:left"><summary class="muted" style="cursor:pointer;font-weight:600;padding:8px 2px">Testing only — Demo (simulated, no real money)</summary>${inner}</details>`;
+      }
+      return inner;
+    }).join('');
+    const redirectForms = orderedProviders.filter(p => p.begin).map(p => `
         <form method="post" action="/pay/${encodeURIComponent(inv.id)}/provider/${esc(p.id)}">
           <button type="submit" class="provider-btn"><span>${esc(p.name)}</span><span>→</span></button>
         </form>`).join('');
 
-    const metaRows = Object.entries(safeJson(inv.metadata)).slice(0, 6)
+    // Customer-relevant metadata only (max 2 rows); internal keys stay hidden (F44).
+    const metaRows = Object.entries(safeJson(inv.metadata))
+      .filter(([k]) => !['source', 'link_id'].includes(k))
+      .slice(0, 2)
       .map(([k, v]) => `<div style="display:flex;justify-content:space-between;gap:12px"><span class="muted">${esc(k)}</span><span>${esc(typeof v === 'object' ? JSON.stringify(v) : v)}</span></div>`).join('');
 
     res.send(layout({
@@ -90,7 +104,8 @@ router.get('/pay/:id', async (req, res, next) => {
       nav: false,
       body: `<div class="checkout">
         <div class="card">
-          <div class="muted" style="text-align:center;text-transform:uppercase;letter-spacing:1px;font-size:11px">${esc(brand)} — Secure checkout</div>
+          <div class="muted" style="text-align:center;text-transform:uppercase;letter-spacing:1px;font-size:11px">${esc(brand)}</div>
+          <div style="text-align:center" class="muted" lang="bn">সরাসরি merchant-কে পেমেন্ট — এখানে কোনো কার্ডের তথ্য লাগবে না · Pay the merchant directly, no card details needed</div>
           <div class="amount">${esc(formatMoney(inv.amount_minor, inv.currency))}</div>
           <div style="text-align:center" class="muted">${esc(inv.description || 'Payment')} · ${statusPill(inv.status)}</div>
           ${metaRows ? `<div class="hr"></div>${metaRows}` : ''}
@@ -99,8 +114,8 @@ router.get('/pay/:id', async (req, res, next) => {
           ${panels}
           ${providers.length === 0 ? '<div class="alert alert-warn">No payment providers are enabled. Ask the site owner to enable at least one provider in Admin → Settings.</div>' : ''}
           <div class="hr"></div>
-          <form method="post" action="/pay/${encodeURIComponent(inv.id)}/cancel" onsubmit="return confirm('Cancel this payment?')">
-            <button type="submit" class="btn btn-secondary btn-sm" style="width:100%">Cancel payment</button>
+          <form method="post" action="/pay/${encodeURIComponent(inv.id)}/cancel" onsubmit="return confirm('Cancel this payment?\\n\\nAlready sent the money? Do NOT cancel — contact the merchant with your TrxID instead.')">
+            <button type="submit" class="btn btn-secondary btn-sm">Cancel payment</button>
           </form>
           <div class="muted" style="text-align:center;margin-top:10px;font-size:11px">Invoice ${esc(inv.id)}</div>
         </div>
@@ -116,11 +131,11 @@ router.post('/pay/:id/provider/:providerId', async (req, res, next) => {
   try {
     const inv = await getInvoice(req.params.id);
     if (!inv) return errorPage(res, 'Invoice not found', 404);
-    if (inv.status !== 'pending') return errorPage(res, `Invoice is already ${inv.status}`, 409);
+    if (inv.status !== 'pending') return errorPage(res, `Invoice is already ${inv.status}`, 409, `/pay/${encodeURIComponent(inv.id)}`);
     const provider = getProvider(req.params.providerId);
-    if (!provider || typeof provider.begin !== 'function') return errorPage(res, 'Unknown provider', 400);
+    if (!provider || typeof provider.begin !== 'function') return errorPage(res, 'Unknown provider', 400, `/pay/${encodeURIComponent(inv.id)}`);
     const settings = await getAllSettings();
-    if (!provider.isEnabled(settings)) return errorPage(res, 'This provider is not enabled', 400);
+    if (!provider.isEnabled(settings)) return errorPage(res, 'This provider is not enabled', 400, `/pay/${encodeURIComponent(inv.id)}`);
     const ctx = { baseUrl: await baseUrl(req) };
     try {
       const { redirect, providerRef } = await provider.begin(inv, settings, ctx);
@@ -129,7 +144,7 @@ router.post('/pay/:id/provider/:providerId', async (req, res, next) => {
         .run(provider.id, providerRef || null, ts, inv.id);
       return res.redirect(redirect);
     } catch (err) {
-      return errorPage(res, err.message || 'Could not start the payment provider', 502);
+      return errorPage(res, err.message || 'Could not start the payment provider', 502, `/pay/${encodeURIComponent(inv.id)}`);
     }
   } catch (err) {
     next(err);
@@ -143,7 +158,7 @@ router.post('/pay/:id/demo/complete', async (req, res, next) => {
     if (!inv) return errorPage(res, 'Invoice not found', 404);
     if (inv.status !== 'pending') return closedRedirect(req, res, inv);
     const settings = await getAllSettings();
-    if ((settings.demo_enabled ?? '1') !== '1') return errorPage(res, 'Demo provider is disabled', 400);
+    if ((settings.demo_enabled ?? '1') !== '1') return errorPage(res, 'Demo provider is disabled', 400, `/pay/${encodeURIComponent(inv.id)}`);
     const updated = await markPaid(inv.id, 'demo');
     successRedirect(req, res, updated);
   } catch (err) {
@@ -178,12 +193,12 @@ router.post('/pay/:id/banglaqr/submit', async (req, res, next) => {
     if (!inv) return errorPage(res, 'Invoice not found', 404);
     if (inv.status !== 'pending') return closedRedirect(req, res, inv);
     const settings = await getAllSettings();
-    if ((settings.banglaqr_enabled ?? '1') !== '1') return errorPage(res, 'Bangla QR provider is disabled', 400);
+    if ((settings.banglaqr_enabled ?? '1') !== '1') return errorPage(res, 'Bangla QR provider is disabled', 400, `/pay/${encodeURIComponent(inv.id)}`);
     const trxId = String(req.body.trx_id || '').trim().slice(0, 100);
     const trxSender = String(req.body.trx_sender || '').trim().slice(0, 50);
     const invalid = validateTrxSubmission(trxId, trxSender);
-    if (invalid) return errorPage(res, invalid, 400);
-    if (await trxIdAlreadyUsed(trxId, inv.id)) return errorPage(res, TRX_DUPLICATE_MESSAGE, 409);
+    if (invalid) return errorPage(res, invalid, 400, `/pay/${encodeURIComponent(inv.id)}`);
+    if (await trxIdAlreadyUsed(trxId, inv.id)) return errorPage(res, TRX_DUPLICATE_MESSAGE, 409, `/pay/${encodeURIComponent(inv.id)}`);
     const ts = nowIso();
     await db.prepare(`UPDATE invoices SET provider = 'banglaqr', trx_id = ?, trx_sender = ?, updated_at = ? WHERE id = ?`)
       .run(trxId, trxSender, ts, inv.id);
@@ -192,7 +207,10 @@ router.post('/pay/:id/banglaqr/submit', async (req, res, next) => {
       body: `<div class="checkout"><div class="card" style="text-align:center">
         <div style="font-size:52px">🕐</div>
         <h1>Payment submitted</h1>
-        <p class="muted">Transaction <span class="mono">${esc(trxId)}</span> is waiting for the merchant to verify it against their bank app. You will be notified once it is approved.</p>
+        <p class="muted">Transaction <span class="mono">${esc(trxId)}</span> is waiting for the merchant to verify it against their bank app.</p>
+        <div class="alert alert-warn" style="text-align:left" lang="bn">Merchant যাচাই করে Approve করলেই invoice paid হবে। এই reference টা রেখে দিন, পরে আবার দেখতে পারবেন:</div>
+        <p class="mono" style="word-break:break-all">Invoice ${esc(inv.id)} · TrxID ${esc(trxId)}</p>
+        <p><a class="btn" href="/pay/${encodeURIComponent(inv.id)}">Check payment status</a></p>
       </div></div>`,
     }));
   } catch (err) {
@@ -207,12 +225,12 @@ router.post('/pay/:id/manual/submit', async (req, res, next) => {
     if (!inv) return errorPage(res, 'Invoice not found', 404);
     if (inv.status !== 'pending') return closedRedirect(req, res, inv);
     const settings = await getAllSettings();
-    if ((settings.manual_enabled ?? '1') !== '1') return errorPage(res, 'Manual payments are disabled by the merchant.', 400);
+    if ((settings.manual_enabled ?? '1') !== '1') return errorPage(res, 'Manual payments are disabled by the merchant.', 400, `/pay/${encodeURIComponent(inv.id)}`);
     const trxId = String(req.body.trx_id || '').trim().slice(0, 100);
     const trxSender = String(req.body.trx_sender || '').trim().slice(0, 50);
     const invalid = validateTrxSubmission(trxId, trxSender);
-    if (invalid) return errorPage(res, invalid, 400);
-    if (await trxIdAlreadyUsed(trxId, inv.id)) return errorPage(res, TRX_DUPLICATE_MESSAGE, 409);
+    if (invalid) return errorPage(res, invalid, 400, `/pay/${encodeURIComponent(inv.id)}`);
+    if (await trxIdAlreadyUsed(trxId, inv.id)) return errorPage(res, TRX_DUPLICATE_MESSAGE, 409, `/pay/${encodeURIComponent(inv.id)}`);
     const ts = nowIso();
     await db.prepare(`UPDATE invoices SET provider = 'manual', trx_id = ?, trx_sender = ?, updated_at = ? WHERE id = ?`)
       .run(trxId, trxSender, ts, inv.id);
@@ -221,7 +239,10 @@ router.post('/pay/:id/manual/submit', async (req, res, next) => {
       body: `<div class="checkout"><div class="card" style="text-align:center">
         <div style="font-size:52px">🕐</div>
         <h1>Payment submitted</h1>
-        <p class="muted">Transaction <span class="mono">${esc(trxId)}</span> is waiting for the merchant to verify it. You will be notified once it is approved.</p>
+        <p class="muted">Transaction <span class="mono">${esc(trxId)}</span> is waiting for the merchant to verify it.</p>
+        <div class="alert alert-warn" style="text-align:left" lang="bn">Merchant যাচাই করে Approve করলেই invoice paid হবে। এই reference টা রেখে দিন, পরে আবার দেখতে পারবেন:</div>
+        <p class="mono" style="word-break:break-all">Invoice ${esc(inv.id)} · TrxID ${esc(trxId)}</p>
+        <p><a class="btn" href="/pay/${encodeURIComponent(inv.id)}">Check payment status</a></p>
       </div></div>`,
     }));
   } catch (err) {
@@ -297,17 +318,25 @@ router.get('/pay/:id/return', async (req, res, next) => {
         <div style="font-size:52px">⏳</div>
         <h1>Confirming your payment…</h1>
         <p class="muted">This page checks automatically every 3 seconds.</p>
-        <p id="st" class="pill pill-pending">PENDING</p>
+        <p id="st" class="pill pill-pending" aria-live="polite">PENDING</p>
+        <p id="st-note" class="muted">If this does not update, payment may still be processing — please do not pay again. Check status or contact the merchant.</p>
         <script>
           const id = ${JSON.stringify(inv.id)};
+          let tries = 0;
           const t = setInterval(async () => {
+            tries++;
             try {
               const r = await fetch('/pay/' + encodeURIComponent(id) + '/status');
               const d = await r.json();
               document.getElementById('st').textContent = String(d.status).toUpperCase();
               if (d.status === 'paid') { clearInterval(t); location.href = d.success_url || ('/pay/' + encodeURIComponent(id)); }
-              if (d.status !== 'pending') clearInterval(t);
-            } catch (e) {}
+              if (d.status !== 'pending') {
+                clearInterval(t);
+                document.getElementById('st-note').innerHTML = 'Payment did not complete (' + String(d.status) + '). <a href="/pay/' + encodeURIComponent(id) + '">Back to checkout</a> — if you already sent money, contact the merchant with your TrxID instead of paying again.';
+              }
+            } catch (e) {
+              if (tries >= 10) { clearInterval(t); document.getElementById('st-note').textContent = 'Could not check status (network). Please refresh this page or contact the merchant — do not pay twice.'; }
+            }
           }, 3000);
         </script>
       </div></div>`,
@@ -347,16 +376,23 @@ router.post('/pay/:id/cancel', async (req, res, next) => {
   }
 });
 
+// GET cancel must never mutate state (link previews/prefetch/bots): show a confirm page instead (F29).
 router.get('/pay/:id/cancel', async (req, res, next) => {
   try {
     const inv = await getInvoice(req.params.id);
     if (!inv) return res.redirect('/');
     if (inv.status === 'paid') return successRedirect(req, res, inv);
-    if (inv.status === 'pending') {
-      const updated = await markStatus(inv.id, 'cancelled');
-      return cancelRedirect(req, res, updated || inv);
-    }
-    cancelRedirect(req, res, inv);
+    if (inv.status !== 'pending') return cancelRedirect(req, res, inv);
+    res.send(layout({
+      title: 'Cancel payment?', nav: false,
+      body: `<div class="checkout"><div class="card" style="text-align:center">
+        <h1>Cancel this payment?</h1>
+        <p class="muted">Invoice <span class="mono">${esc(inv.id)}</span> — ${esc(formatMoney(inv.amount_minor, inv.currency))}</p>
+        <div class="alert alert-warn" style="text-align:left" lang="bn">ইতিমধ্যে টাকা পাঠিয়ে থাকলে cancel করবেন না — merchant-কে TrxID দিয়ে যোগাযোগ করুন।</div>
+        <form method="post" action="/pay/${encodeURIComponent(inv.id)}/cancel" style="display:inline"><button type="submit" class="btn btn-danger">Yes, cancel payment</button></form>
+        <a class="btn btn-secondary" href="/pay/${encodeURIComponent(inv.id)}">Keep payment</a>
+      </div></div>`,
+    }));
   } catch (err) {
     next(err);
   }

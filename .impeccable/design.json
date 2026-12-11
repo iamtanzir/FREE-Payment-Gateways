@@ -168,6 +168,321 @@
           "#f1dba7",
           "#f9f5ec"
         ]
+      },
+      "radial-navy": {
+        "role": "neutral",
+        "displayName": "Radial Navy",
+        "canonical": "#1b2b4d",
+        "tonalRamp": [
+          "#1c2330",
+          "#273758",
+          "#2e4a84",
+          "#3c5faa",
+          "#5578c3",
+          "#7b96d1",
+          "#b8c5e0",
+          "#eff1f6"
+        ]
+      },
+      "code-navy": {
+        "role": "neutral",
+        "displayName": "Code Navy",
+        "canonical": "#0d1425",
+        "tonalRamp": [
+          "#1c2230",
+          "#273658",
+          "#2e4784",
+          "#3c5caa",
+          "#5575c3",
+          "#7b94d1",
+          "#b8c4e0",
+          "#eff1f6"
+        ]
+      },
+      "ice-dim": {
+        "role": "neutral",
+        "displayName": "Ice Dim",
+        "canonical": "#cdd6ec",
+        "tonalRamp": [
+          "#1d2230",
+          "#293657",
+          "#314881",
+          "#3f5da6",
+          "#5977c0",
+          "#7e95ce",
+          "#bac4de",
+          "#eff1f5"
+        ]
+      },
+      "heading-ice": {
+        "role": "neutral",
+        "displayName": "Heading Ice",
+        "canonical": "#c9d3f5",
+        "tonalRamp": [
+          "#181e35",
+          "#1d2d63",
+          "#1c3897",
+          "#2448c2",
+          "#3d61db",
+          "#6884e3",
+          "#b0bde8",
+          "#edf0f7"
+        ]
+      },
+      "warning-orange": {
+        "role": "semantic",
+        "displayName": "Warning Orange",
+        "canonical": "#f58f0a",
+        "tonalRamp": [
+          "#3a2913",
+          "#6f4611",
+          "#ab6407",
+          "#dc8109",
+          "#f69a23",
+          "#f8b153",
+          "#f2d1a6",
+          "#f9f3ec"
+        ]
+      },
+      "paid-deep": {
+        "role": "semantic",
+        "displayName": "Paid Deep",
+        "canonical": "#064e3b",
+        "tonalRamp": [
+          "#14382f",
+          "#146b54",
+          "#0da67d",
+          "#10d5a1",
+          "#2aefbb",
+          "#59f2ca",
+          "#a9efdd",
+          "#ecf8f5"
+        ]
+      },
+      "paid-bright": {
+        "role": "semantic",
+        "displayName": "Paid Bright",
+        "canonical": "#6ee7b7",
+        "tonalRamp": [
+          "#173529",
+          "#1b6447",
+          "#199966",
+          "#21c584",
+          "#3ade9d",
+          "#66e6b3",
+          "#afe9d2",
+          "#edf7f3"
+        ]
+      },
+      "pending-deep": {
+        "role": "semantic",
+        "displayName": "Pending Deep",
+        "canonical": "#422006",
+        "tonalRamp": [
+          "#382415",
+          "#6a3a15",
+          "#a44f0f",
+          "#d26613",
+          "#ec802d",
+          "#f09c5b",
+          "#eec7aa",
+          "#f8f1ec"
+        ]
+      },
+      "pending-bright": {
+        "role": "semantic",
+        "displayName": "Pending Bright",
+        "canonical": "#fcd34d",
+        "tonalRamp": [
+          "#3b3112",
+          "#715a0e",
+          "#b08703",
+          "#e2ae04",
+          "#fbc71d",
+          "#fcd44f",
+          "#f3e1a5",
+          "#f9f6eb"
+        ]
+      },
+      "failed-deep": {
+        "role": "semantic",
+        "displayName": "Failed Deep",
+        "canonical": "#450a0a",
+        "tonalRamp": [
+          "#361717",
+          "#661a1a",
+          "#9c1717",
+          "#c81d1d",
+          "#e23737",
+          "#e86363",
+          "#eaaeae",
+          "#f7eded"
+        ]
+      },
+      "failed-bright": {
+        "role": "semantic",
+        "displayName": "Failed Bright",
+        "canonical": "#fca5a5",
+        "tonalRamp": [
+          "#3a1313",
+          "#6f1010",
+          "#ad0606",
+          "#de0707",
+          "#f82121",
+          "#f95252",
+          "#f2a6a6",
+          "#f9ecec"
+        ]
+      },
+      "cancelled-bright": {
+        "role": "semantic",
+        "displayName": "Cancelled Bright",
+        "canonical": "#d1d5db",
+        "tonalRamp": [
+          "#242629",
+          "#3a3f46",
+          "#4e5764",
+          "#657081",
+          "#7e899a",
+          "#9ba4b1",
+          "#c7cbd1",
+          "#f1f2f3"
+        ]
+      },
+      "alert-ok-bright": {
+        "role": "semantic",
+        "displayName": "Alert OK Bright",
+        "canonical": "#a7f3d0",
+        "tonalRamp": [
+          "#163628",
+          "#196743",
+          "#159d5f",
+          "#1cca7a",
+          "#35e393",
+          "#62eaab",
+          "#adebce",
+          "#edf8f3"
+        ]
+      },
+      "alert-ok-deep": {
+        "role": "semantic",
+        "displayName": "Alert OK Deep",
+        "canonical": "#065f46",
+        "tonalRamp": [
+          "#14392e",
+          "#136d53",
+          "#0ba87c",
+          "#0ed89f",
+          "#27f1b9",
+          "#57f4c8",
+          "#a8f0dc",
+          "#ecf8f5"
+        ]
+      },
+      "alert-err-bright": {
+        "role": "semantic",
+        "displayName": "Alert Error Bright",
+        "canonical": "#fecaca",
+        "tonalRamp": [
+          "#3b1212",
+          "#710f0f",
+          "#af0303",
+          "#e10404",
+          "#fb1e1e",
+          "#fc5050",
+          "#f3a5a5",
+          "#f9ebeb"
+        ]
+      },
+      "alert-err-deep": {
+        "role": "semantic",
+        "displayName": "Alert Error Deep",
+        "canonical": "#7f1d1d",
+        "tonalRamp": [
+          "#331919",
+          "#602020",
+          "#912121",
+          "#bb2b2b",
+          "#d44444",
+          "#de6e6e",
+          "#e6b2b2",
+          "#f7eeee"
+        ]
+      },
+      "alert-warn-bright": {
+        "role": "semantic",
+        "displayName": "Alert Warn Bright",
+        "canonical": "#fde68a",
+        "tonalRamp": [
+          "#3b3212",
+          "#715d0e",
+          "#b08d03",
+          "#e2b504",
+          "#fbcf1d",
+          "#fcda50",
+          "#f3e4a5",
+          "#f9f6eb"
+        ]
+      },
+      "alert-warn-deep": {
+        "role": "semantic",
+        "displayName": "Alert Warn Deep",
+        "canonical": "#78350f",
+        "tonalRamp": [
+          "#372216",
+          "#673518",
+          "#9f4614",
+          "#cc5a1a",
+          "#e57433",
+          "#eb9360",
+          "#ecc3ac",
+          "#f8f1ed"
+        ]
+      },
+      "heart-rose": {
+        "role": "semantic",
+        "displayName": "Heart Rose",
+        "canonical": "#fb7185",
+        "tonalRamp": [
+          "#3a1218",
+          "#70101e",
+          "#ae051d",
+          "#df0626",
+          "#f9203f",
+          "#fa516a",
+          "#f3a5b1",
+          "#f9ecee"
+        ]
+      },
+      "ink-on-red": {
+        "role": "text",
+        "displayName": "Ink on Red",
+        "canonical": "#3f0a0a",
+        "tonalRamp": [
+          "#361717",
+          "#651b1b",
+          "#9a1818",
+          "#c61f1f",
+          "#e03939",
+          "#e76565",
+          "#eaaeae",
+          "#f7eded"
+        ]
+      },
+      "ink-on-green": {
+        "role": "text",
+        "displayName": "Ink on Green",
+        "canonical": "#052e21",
+        "tonalRamp": [
+          "#15372c",
+          "#17694f",
+          "#12a174",
+          "#17cf95",
+          "#30e9ae",
+          "#5eeec0",
+          "#abedd8",
+          "#edf8f4"
+        ]
       }
     },
     "typographyMeta": {
@@ -186,6 +501,10 @@
       "label": {
         "displayName": "Label",
         "purpose": "Field labels and table headers (12px uppercase muted)."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Keys, IDs, TrxIDs and code only."
       }
     },
     "shadows": [
@@ -313,7 +632,7 @@
       "Do verify the rendered result at phone (~390px) and desktop widths before shipping, and run `impeccable detect` on changed UI files."
     ],
     "donts": [
-      "Don't introduce purple→blue gradients, gradient text, or a second accent colour. (Incumbent exception, recorded: the `views.js`/landing brand wordmark uses an amber gradient clip — keep it contained to the wordmark; do not copy it elsewhere.)",
+      "Don't introduce purple→blue gradients, gradient text, or a second accent colour. (The server wordmark was de-gradiented to solid struck amber in the 2026-11 Impeccable polish pass; keep it solid.)",
       "Don't nest cards in cards, or use identical icon+heading+text card grids as page structure.",
       "Don't use eyebrow/kicker labels above headings, section numbers, or glassmorphism as decoration.",
       "Don't use grey text on coloured grounds, one-sided border bars, hard offset shadows, or emoji/unicode glyphs as icons (draw SVG in one stroke weight).",
