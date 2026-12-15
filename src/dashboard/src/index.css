@@ -87,11 +87,11 @@
 
 @layer utilities {
   .gradient-primary {
-    background: linear-gradient(135deg, hsl(var(--primary)), hsl(249 53% 48%));
+    background: linear-gradient(135deg, hsl(var(--primary)), #d4a016);
   }
 
   .gradient-primary-subtle {
-    background: linear-gradient(135deg, hsl(249 53% 58% / 0.06), hsl(249 53% 58% / 0.02));
+    background: linear-gradient(135deg, hsl(var(--primary) / 0.06), rgb(212 160 22 / 0.02));
   }
 
   .shadow-card {
@@ -111,7 +111,7 @@
   }
 
   .focus-glow:focus {
-    box-shadow: 0 0 0 3px hsl(249 53% 58% / 0.15);
+    box-shadow: 0 0 0 3px hsl(43 96% 56% / 0.25);
     border-color: hsl(var(--primary));
   }
 

@@ -125,9 +125,28 @@ function loginPage(error = '') {
       ${error ? `<div class="alert alert-err" role="alert">${esc(error)}</div>` : ''}
       <form method="post" action="/admin/login">
         <label for="password">Admin password</label>
-        <input id="password" name="password" type="password" required autocomplete="current-password" autofocus spellcheck="false" autocapitalize="off">
+        <div style="display:flex;gap:8px;align-items:center">
+          <input id="password" name="password" type="password" required autocomplete="current-password" autofocus spellcheck="false" autocapitalize="off" style="flex:1">
+          <button type="button" class="btn btn-secondary btn-sm" id="showPw" aria-pressed="false" aria-controls="password" title="Show/hide password">👁 Show</button>
+        </div>
         <button type="submit" class="btn" style="width:100%;margin-top:14px">Sign in</button>
       </form>
+      <details style="margin-top:14px;text-align:left">
+        <summary class="muted" style="cursor:pointer;font-weight:600">Password ভুলে গেছেন?</summary>
+        <p class="muted sm" style="margin:8px 0 0" lang="bn">প্রথমবার চালালে default password <code>12345678</code>। বদলেছেন আর মনে নেই? হোস্টের Environment-এ <code>ADMIN_PASSWORD</code> সেট করে redeploy করুন (Render/VPS: docker-compose <code>.env</code>), অথবা ডাটাবেস রিসেট করলে আবার default হবে (তবে সব data মুছে যাবে — আগে backup নিন)।</p>
+      </details>
+      <script>
+      (function () {
+        var btn = document.getElementById('showPw'), pw = document.getElementById('password');
+        if (!btn || !pw) return;
+        btn.addEventListener('click', function () {
+          var show = pw.type === 'password';
+          pw.type = show ? 'text' : 'password';
+          btn.textContent = show ? '🙈 Hide' : '👁 Show';
+          btn.setAttribute('aria-pressed', String(show));
+        });
+      })();
+      </script>
       <p class="muted sm" style="margin:14px 0 0"><a href="/">← Back to home</a></p>
     </div></div>`,
   });
@@ -225,6 +244,8 @@ router.get('/admin/invoices', requireAdmin, async (req, res, next) => {
       title: 'Invoices — FREE Payment Gateways', active: '/admin/invoices',
       body: `
         <h1>Invoices</h1>
+        ${req.query.msg === 'approved' ? '<div class="alert alert-ok" role="status" aria-live="polite">✅ Payment approved — invoice paid, webhook queued.</div>' : ''}
+        ${req.query.msg === 'rejected' ? '<div class="alert alert-warn" role="status" aria-live="polite">Payment rejected / marked failed.</div>' : ''}
         <p><a class="btn btn-sm ${status === null ? '' : 'btn-secondary'}" href="/admin/invoices"${status === null ? ' aria-current="true"' : ''}>All</a>
            <a class="btn btn-sm ${status === 'pending' ? '' : 'btn-secondary'}" href="/admin/invoices?status=pending"${status === 'pending' ? ' aria-current="true"' : ''}>Pending</a>
            <a class="btn btn-sm ${status === 'paid' ? '' : 'btn-secondary'}" href="/admin/invoices?status=paid"${status === 'paid' ? ' aria-current="true"' : ''}>Paid</a>
@@ -259,7 +280,7 @@ router.post('/admin/invoices/:id/approve', requireAdmin, async (req, res, next) 
   try {
     const inv = await db.prepare('SELECT * FROM invoices WHERE id = ?').get(req.params.id);
     if (inv && inv.status === 'pending') await markPaid(inv.id, inv.provider || 'manual');
-    res.redirect('/admin/invoices');
+    res.redirect('/admin/invoices?msg=approved');
   } catch (err) {
     next(err);
   }
@@ -269,7 +290,7 @@ router.post('/admin/invoices/:id/reject', requireAdmin, async (req, res, next) =
   try {
     const inv = await db.prepare('SELECT * FROM invoices WHERE id = ?').get(req.params.id);
     if (inv && inv.status === 'pending') await markStatus(inv.id, 'failed');
-    res.redirect('/admin/invoices');
+    res.redirect('/admin/invoices?msg=rejected');
   } catch (err) {
     next(err);
   }
@@ -289,7 +310,7 @@ router.post('/admin/invoices/:id/mark-failed', requireAdmin, async (req, res, ne
   try {
     const inv = await db.prepare('SELECT * FROM invoices WHERE id = ?').get(req.params.id);
     if (inv && inv.status === 'pending') await markStatus(inv.id, 'failed');
-    res.redirect('/admin/invoices');
+    res.redirect('/admin/invoices?msg=rejected');
   } catch (err) {
     next(err);
   }
@@ -875,7 +896,7 @@ router.get('/admin/links', requireAdmin, async (req, res, next) => {
         <h2>Existing links</h2>
         <table><thead><tr><th>Label</th><th>Amount</th><th>Uses</th><th>Status</th><th>Created</th><th></th></tr></thead><tbody>
         ${links.length ? links.map((l) => `<tr>
-          <td>${esc(l.label)}<br><span class="muted mono" style="font-size:11px">/l/${esc(l.id)}</span></td>
+          <td>${esc(l.label)}<br><span class="muted mono" style="font-size:11px">/l/${esc(l.id)}</span> <button type="button" class="btn btn-sm btn-secondary" data-copy="${esc(base)}/l/${esc(l.id)}" title="Copy full pay URL" style="min-height:32px;padding:2px 8px">⧉ Copy</button></td>
           <td class="mono">${esc(formatMoney(l.amount_minor, l.currency))}</td>
           <td class="mono">${esc(String(l.uses))} / ${l.max_uses > 0 ? esc(String(l.max_uses)) : '∞'}</td>
           <td>${l.revoked_at ? '<span class="pill pill-failed">REVOKED</span>' : (l.enabled ? '<span class="pill pill-paid">ACTIVE</span>' : '<span class="pill pill-cancelled">DISABLED</span>')}</td>
@@ -896,8 +917,11 @@ router.get('/admin/links', requireAdmin, async (req, res, next) => {
         }
         document.querySelectorAll('[data-copy]').forEach(function(btn){
           btn.addEventListener('click', async function(){
-            var el = document.getElementById(btn.getAttribute('data-copy')); if (!el) return;
-            await copyText(el.textContent.trim());
+            var sel = btn.getAttribute('data-copy');
+            var el = document.getElementById(sel);
+            // data-copy may be an element id (created alert) or the literal text to copy (table rows)
+            var text = el ? el.textContent.trim() : sel;
+            await copyText(text);
             var orig = btn.textContent; btn.textContent = '✅ Copied!'; setTimeout(function(){ btn.textContent = orig; }, 1500);
           });
         });
