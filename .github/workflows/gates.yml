@@ -1,0 +1,38 @@
+name: Gates
+
+# Definition of Done, mechanically enforced on every push/PR.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: gates-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Gateway + config tests
+        run: npm test
+
+      - name: SPA typecheck
+        run: npm run typecheck:app
+
+      - name: SPA unit tests
+        run: npm run test:app
+
+      - name: SPA build
+        run: npm run build:app

@@ -1,0 +1,249 @@
+# gates run 2026-12-21T06:47:53.274Z  (quick=false)
+# node v22.22.2 · cwd C:\Users\User\Documents\GitHub\FREE-Payment-Gateways
+
+## gateway tests: npm test
+
+> free-payment-gateways@1.13.1 test
+> node test/pg-config.js && node test/turso-config.js && node test/mfs-parser.test.js && node test/smoke.js
+
+✓ no TLS hints → driver default
+✓ driver default carries no explicit ssl object
+✓ default pool size is 5
+✓ sslmode=require → tls-no-verify
+✓ sslmode=require does not verify the chain
+✓ aivencloud.com host detected
+✓ Aiven fallback skips chain verification (self-signed CA)
+✓ neon.tech host → strict system CA
+✓ Neon uses public CAs — verification ON
+✓ sslmode=verify-full → strict system CA
+✓ DATABASE_CA_CERT → ca-verified
+✓ CA is passed to the driver
+✓ CA verification is ON
+✓ Aiven + CA → ca-verified (fully verified connection)
+✓ Aiven CA reaches the driver
+✓ DATABASE_CA_CERT_FILE loads the CA
+✓ unreadable CA file is a hard error
+✓ PG_POOL_MAX=3 is honoured
+✓ invalid PG_POOL_MAX falls back to 5
+✓ invalid DATABASE_URL rejected with a readable message
+✓ sslmode removed from the connection string
+✓ non-TLS query params are preserved
+✓ Neon still resolves to strict public CA
+✓ sslmode stripped even when a CA is supplied
+✓ explicit CA policy survives the URL
+✓ Supabase pooler host → encrypted, chain not verified
+✓ pooler does not pretend to verify the self-signed chain
+✓ pooled URL keeps pgbouncer but loses sslmode
+✓ pgbouncer flag preserved
+✓ Supabase direct host → encrypted by default (no sslmode needed)
+✓ Supabase + downloaded CA → full verification
+
+✅ pg-config tests passed (31 assertions)
+✓ libsql:// URL detected
+✓ turso:// URL detected (normalised later)
+✓ https:// URL detected
+✓ file: URL detected (local tests)
+✓ postgres URL is not a libSQL URL
+✓ empty string is not a libSQL URL
+✓ turso:// → libsql://, trailing slash removed
+✓ whitespace trimmed
+✓ file: paths are not mangled
+✓ no env → Turso backend off
+✓ turso:// normalised in resolveTurso
+✓ token + remote flag set
+✓ source key reported for diagnostics
+✓ DATABASE_URL=libsql:// is accepted
+✓ remote Turso without TURSO_AUTH_TOKEN fails with a readable error
+✓ file: URL works without a token
+✓ unsupported scheme rejected with guidance
+✓ undefined → null, booleans → 0/1
+✓ empty args array stays empty
+✓ PRAGMA and comments are dropped, two statements kept
+✓ trailing semicolons removed
+✓ bigint column coerced to number
+✓ coerced value is a number
+
+✅ turso-config tests passed (23 assertions)
+✓ bkash: amount 500 BDT parsed from "bKash" SMS
+✓ bkash: TrxID ABC123XYZ9 extracted
+✓ bkash: provider detected as "bkash"
+✓ bkash: amount 1999.5 BDT parsed from "bKash" SMS
+✓ bkash: TrxID 8N7K2M9A1Q extracted
+✓ bkash: provider detected as "bkash"
+✓ bkash: amount 2500 BDT parsed from "bKash" SMS
+✓ bkash: TrxID AB1CD2EF3G extracted
+✓ bkash: provider detected as "bkash"
+✓ nagad: amount 500 BDT parsed from "NAGAD" SMS
+✓ nagad: TrxID 9F8K2MAB1C extracted
+✓ nagad: provider detected as "nagad"
+✓ rocket: amount 500 BDT parsed from "ROCKET" SMS
+✓ rocket: TrxID 25A1B2C3D4E extracted
+✓ rocket: provider detected as "rocket"
+✓ rocket: amount 120 BDT parsed from "16216" SMS
+✓ rocket: TrxID RC12345678AB extracted
+✓ rocket: provider detected as "rocket"
+✓ upay: amount 500 BDT parsed from "UPAY" SMS
+✓ upay: TrxID UP123ABC456 extracted
+✓ upay: provider detected as "upay"
+✓ upay: amount 500 BDT parsed from "UPAY" SMS
+✓ upay: TrxID UP123ABC456 extracted
+✓ upay: provider detected as "upay"
+✓ mcash: amount 350 BDT parsed from "MCASH" SMS
+✓ mcash: TrxID MC1122334455 extracted
+✓ mcash: provider detected as "mcash"
+✓ cellfin: amount 700 BDT parsed from "CELLFIN" SMS
+✓ cellfin: TrxID CF9988776655 extracted
+✓ cellfin: provider detected as "cellfin"
+✓ bkash: amount 1000 BDT parsed from "bKash" SMS
+✓ bkash: TrxID ZZ1122334455 extracted
+✓ bkash: provider detected as "bkash"
+✓ provider from sender id (bKash)
+✓ provider from sender id (16216)
+✓ provider from sender id (UPAY)
+✓ unknown sender → provider null (no crash)
+✓ plain BD mobile number is not misread as TrxID
+✓ unparsable SMS rejected ("bKash")
+✓ unparsable SMS rejected ("bKash")
+✓ unparsable SMS rejected ("nagad")
+✓ provider "bkash" detects its own alias
+✓ provider "nagad" detects its own alias
+✓ provider "rocket" detects its own alias
+✓ provider "upay" detects its own alias
+✓ provider "mcash" detects its own alias
+✓ provider "cellfin" detects its own alias
+✓ provider "okwallet" detects its own alias
+✓ provider "ipay" detects its own alias
+✓ provider "tap" detects its own alias
+✓ provider "telecash" detects its own alias
+✓ provider "pathaopay" detects its own alias
+✓ provider "aamarpay" detects its own alias
+✓ provider "paystation" detects its own alias
+✓ provider "eps" detects its own alias
+
+✅ MFS parser tests passed (55 assertions)
+
+Admin password set from ADMIN_PASSWORD env var.
+
+Gateway listening at http://127.0.0.1:1780
+✓ health check
+✓ landing page at / → merchant login at /admin/login
+✓ LANDING_PAGE=0 escape hatch works
+✓ /app redirects to /admin by default
+✓ admin login
+✓ admin dashboard
+✓ login page skipped when already signed in
+✓ api auth required
+✓ checkout created inv_UTHRwfMYEGqqS_-Q
+✓ hosted checkout page
+✓ demo payment completed
+✓ invoice paid via API
+✓ webhook signature verified (payment.paid)
+✓ manual bKash flow (submit → admin approve → paid)
+✓ input validation (amount/currency)
+✓ malformed JSON → 400 not 500
+✓ invoice list endpoint
+✓ wrong password rejected
+✓ 404 JSON for unknown routes
+✓ cancel flow
+✓ cancelled invoice cannot fake a paid redirect
+✓ manual reject flow
+✓ admin mark-paid + webhook
+✓ webhook retry (500 → pending → manual retry → delivered)
+✓ webhook retry after max attempts (failed → re-queued → delivered)
+✓ payment link flow (create → pay → webhook)
+✓ sms bridge (parse → match → paid, replay protection)
+✓ sms amount mismatch (underpayment) stays pending for review
+✓ multi-device SMS bridge (device key auth, heartbeat, disable)
+✓ settings: all fields editable and persisted
+✓ settings checkboxes toggle off and back on
+✓ api key webhook secret (shown on creation, rotatable)
+✓ paid redirect without success_url
+✓ TrxID reuse + malformed submission rejected
+✓ concurrent approve/mark-paid is idempotent
+✓ content-negotiated 404
+✓ password rotation (stays signed in, other sessions invalidated)
+
+✅ ALL SMOKE TESTS PASSED — gateway is fully functional.
+(node:10428) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✅ gateway tests passed
+
+## SPA typecheck: npm run typecheck:app
+
+> free-payment-gateways@1.13.1 typecheck:app
+> tsc -b src/dashboard
+✅ SPA typecheck passed
+
+## SPA unit tests: npm run test:app
+
+> free-payment-gateways@1.13.1 test:app
+> vitest run --root src/dashboard
+
+
+ RUN  v3.2.7 C:/Users/User/Documents/GitHub/FREE-Payment-Gateways/src/dashboard
+
+ ✓ src/test/example.test.ts (1 test) 5ms
+ ✓ src/lib/api-key.test.ts (2 tests) 42ms
+
+ Test Files  2 passed (2)
+      Tests  3 passed (3)
+   Start at  12:48:58
+   Duration  7.32s (transform 90ms, setup 855ms, collect 92ms, tests 47ms, environment 5.60s, prepare 949ms)
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+(node:7736) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/User/Documents/GitHub/FREE-Payment-Gateways/src/dashboard/postcss.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\User\Documents\GitHub\FREE-Payment-Gateways\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19584) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:11016) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✅ SPA unit tests passed
+
+## SPA build: npm run build:app
+
+> free-payment-gateways@1.13.1 build:app
+> vite build --config src/dashboard/vite.config.ts
+
+vite v5.4.21 building for production...
+transforming...
+✓ 3151 modules transformed.
+rendering chunks...
+computing gzip size...
+../../public/app/index.html                              1.76 kB │ gzip:   0.71 kB
+../../public/app/assets/index-qlAYsqWz.css             105.92 kB │ gzip:  18.98 kB
+../../public/app/assets/purify.es-BhqXAQOW.js           29.97 kB │ gzip:  11.70 kB
+../../public/app/assets/index.es-ZgV7Om4W.js           150.83 kB │ gzip:  51.60 kB
+../../public/app/assets/html2canvas.esm-CBrSDip1.js    201.42 kB │ gzip:  48.03 kB
+../../public/app/assets/index-S3-gKh0p.js            2,249.65 kB │ gzip: 615.84 kB
+✓ built in 25.21s
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+(node:16316) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/User/Documents/GitHub/FREE-Payment-Gateways/src/dashboard/postcss.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\User\Documents\GitHub\FREE-Payment-Gateways\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[vite:css] @import must precede all other statements (besides @charset or empty @layer)
+13 |  }
+14 |  
+15 |  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap');
+   |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+16 |  
+17 |  @layer base {
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✅ SPA build passed
+
+## SPA artifacts (paste into .agent-space/ARTIFACTS.md)
+| Artifact | File | Version | Size (bytes) | SHA256 | Built by | Verified |
+|---|---|---|---|---|---|---|
+| fpg-spa | `public/app/.htaccess` | 1.13.1 | 214 | `C717CCCA6BBD7F3B17F49805B8895FD2FBC5F67FE42CB86AFE704F40D310F258` | npm run build:app | build gate |
+| fpg-spa | `public/app/assets/html2canvas.esm-CBrSDip1.js` | 1.13.1 | 202301 | `B4F3ADD809A6D59F46260E8FD56CAB240F3153DEF977386B230A839E8CB0B281` | npm run build:app | build gate |
+| fpg-spa | `public/app/assets/index-qlAYsqWz.css` | 1.13.1 | 105924 | `439E5D2ED1CF68DAEE3E23AB00BA7125CDA9715E3008916EC66240348F79D455` | npm run build:app | build gate |
+| fpg-spa | `public/app/assets/index-S3-gKh0p.js` | 1.13.1 | 2270203 | `C4C7FE53A6B53A6A3C114FCCFA5E8F9B510CA90BAE087FA2F608DFFC25A6D0CC` | npm run build:app | build gate |
+| fpg-spa | `public/app/assets/index.es-ZgV7Om4W.js` | 1.13.1 | 150873 | `872FC2C6C68F4CF48EFA416165344E5A577EF7E0021EC2737D181E99B3D3BEE0` | npm run build:app | build gate |
+| fpg-spa | `public/app/assets/purify.es-BhqXAQOW.js` | 1.13.1 | 29973 | `BE12E68FEF1D969A33240FBA1E96CC51243EBF3FCB5805E05FB6ACE4CA378834` | npm run build:app | build gate |
+| fpg-spa | `public/app/index.html` | 1.13.1 | 1756 | `AA9D3C0E35CC52D0A307BF549E75B0C02A4A0D6046E88ED4BD0B09C6934D2068` | npm run build:app | build gate |
+| fpg-spa | `public/app/robots.txt` | 1.13.1 | 160 | `A3D27B3CA5CE32341FA9F96F01169B521B1657C05D1860C45D1E53A6258E9E8B` | npm run build:app | build gate |
